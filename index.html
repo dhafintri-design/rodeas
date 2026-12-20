@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rodeas — Roblox Game Discovery by Genre &amp; Mood</title>
+    <meta
+      name="description"
+      content="Playful Roblox community search engine and game recommender organized by genre, mood, and Surprise Me discovery."
+    />
+    <meta property="og:title" content="Rodeas — Roblox Game Discovery by Genre &amp; Mood" />
+    <meta
+      property="og:description"
+      content="Search popular Roblox experiences by genre, mood, or let Surprise Me pick your next obsession."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Free Open-Source Body Font: Poppins from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pure Vanilla Stylesheet (No Frameworks) -->
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      try {
+        var t = localStorage.getItem('rodeas_theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#discover">Skip to game catalog</a>
+
+    <!-- Top Navigation Bar (Pure Typographic Blogh Logo) -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand-logo" aria-label="Rodeas home">Rodeas</a>
+
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+          <a href="#discover" class="nav-link">Discover</a>
+          <a href="#genres" class="nav-link">Genres</a>
+          <a href="#moods" class="nav-link">Moods</a>
+          <a href="#saved" class="nav-link" id="navSavedLink">Saved</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            id="themeToggleBtn"
+            aria-label="Switch to light mode"
+            aria-pressed="true"
+            title="Toggle dark / light mode"
+          >
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+              <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+              <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-scarlet btn-sm" id="headerSurpriseBtn">
+            Surprise Me
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" hidden>
+        <a href="#discover" class="mobile-nav-link">Discover</a>
+        <a href="#genres" class="mobile-nav-link">Genres</a>
+        <a href="#moods" class="mobile-nav-link">Moods</a>
+        <a href="#saved" class="mobile-nav-link" id="mobileSavedLink">Saved</a>
+        <button type="button" class="btn btn-scarlet mobile-drawer-cta" id="drawerSurpriseBtn">
+          Surprise Me
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-bg-layer" id="heroBgLayer" aria-hidden="true">
+          <img
+            id="heroBgImg"
+            class="hero-bg-img"
+            src=""
+            alt=""
+            referrerpolicy="no-referrer"
+            decoding="async"
+          />
+          <div class="hero-bg-scrim"></div>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              Find your next Roblox <span class="marker-lime">obsession.</span>
+            </h1>
+            <p class="hero-subtitle">
+              A community-powered search engine for discovering the best Roblox games by genre,
+              current mood, or pure lucky spin.
+            </p>
+
+            <!-- Instant Search Bar -->
+            <form class="search-form" id="heroSearchForm" role="search" aria-label="Search Roblox games">
+              <div class="search-field">
+                <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="searchInput"
+                  class="search-input"
+                  placeholder="Search games, creators, genres, or vibes..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button
+                  type="button"
+                  id="clearSearchBtn"
+                  class="search-clear"
+                  aria-label="Clear search"
+                  hidden
+                >
+                  &times;
+                </button>
+              </div>
+              <button type="submit" class="btn btn-ink search-submit">Search</button>
+            </form>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-scarlet" id="heroSurpriseBtn">
+                Surprise Me
+              </button>
+              <a href="#discover" class="btn btn-outline">Browse Catalog</a>
+            </div>
+
+            <div class="hero-meta" id="heroMeta">
+              <span id="statTotalGames">1,195 Games</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span id="statTotalGenres">13 Genres</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span id="statTotalMoods">10 Moods</span>
+            </div>
+          </div>
+
+          <!-- High-Energy Real Roblox Artwork Collage -->
+          <div class="hero-collage" id="heroCollage" aria-label="Featured Roblox experiences">
+            <!-- Populated dynamically with real official tr.rbxcdn.com game thumbnails -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Rolling High-Energy Ticker Tape -->
+      <div class="ticker-band" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack">
+          <!-- Populated dynamically in app.js -->
+        </div>
+      </div>
+
+      <!-- Genre Filter Section -->
+      <section class="filter-section genre-section" id="genres">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Pick a Genre</h2>
+              <p class="section-lead">From spine-chilling horror to runway fashion and cozy hangouts.</p>
+            </div>
+            <button type="button" class="text-action-btn" id="resetGenreBtn" hidden>
+              Clear genre
+            </button>
+          </div>
+          <div class="genre-grid" id="genreGrid" role="group" aria-label="Filter by genre">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Mood Filter Section (Vibrant Lime Surface) -->
+      <section class="filter-section mood-section" id="moods">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">How are you feeling?</h2>
+              <p class="section-lead" id="moodLeadText">
+                Match a Roblox world to your exact energy right now.
+              </p>
+            </div>
+            <button type="button" class="text-action-btn text-action-dark" id="resetMoodBtn" hidden>
+              Clear mood
+            </button>
+          </div>
+          <div class="mood-grid" id="moodGrid" role="group" aria-label="Filter by mood">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Viewed Strip (shown automatically after viewing a game) -->
+      <section class="recent-section" id="recentlyViewedSection" aria-label="Recently viewed games" hidden>
+        <div class="container">
+          <div class="section-head recent-head">
+            <div>
+              <h2 class="section-title recent-title">Recently Viewed</h2>
+              <p class="section-lead">Pick up right where you left off.</p>
+            </div>
+            <button type="button" class="text-action-btn" id="clearRecentBtn">
+              Clear history
+            </button>
+          </div>
+          <div class="recent-track" id="recentTrack">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Game Discovery Grid -->
+      <section class="catalog-section" id="discover">
+        <div class="container">
+          <div class="catalog-toolbar">
+            <div class="catalog-summary">
+              <h2 class="catalog-heading" id="catalogHeading">Popular Right Now</h2>
+              <p class="catalog-count" id="resultCount">Showing 0 games</p>
+            </div>
+
+            <div class="toolbar-controls">
+              <button type="button" class="saved-toggle-btn" id="savedOnlyBtn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Saved (<span id="savedCountBadge">0</span>)</span>
+              </button>
+
+              <label class="sort-control" for="sortSelect">
+                <span class="sr-only">Sort games</span>
+                <select id="sortSelect" class="sort-select">
+                  <option value="playing">Most Playing Now</option>
+                  <option value="visits">Most Visited All-Time</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="name">Alphabetical (A–Z)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Active Filters Row -->
+          <div class="active-filters" id="activeFilters" hidden>
+            <div class="active-filters-list" id="activeFiltersList"></div>
+            <button type="button" class="text-action-btn" id="clearAllFiltersBtn">Reset all</button>
+          </div>
+
+          <!-- Responsive Game Cards Grid -->
+          <div class="games-grid" id="gamesGrid" aria-live="polite">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState" hidden>
+            <h3 class="empty-title">No matches for that combo</h3>
+            <p class="empty-text">
+              Try loosening a genre or mood filter, or let Surprise Me deal you two matching hits.
+            </p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-ink" id="emptyResetBtn">Reset Filters</button>
+              <button type="button" class="btn btn-scarlet" id="emptySurpriseBtn">Surprise Me</button>
+            </div>
+          </div>
+
+          <!-- Load More Control -->
+          <div class="load-more-wrap" id="loadMoreWrap" hidden>
+            <button type="button" class="btn btn-outline btn-lg" id="loadMoreBtn">
+              Load More Games
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dark Contrast Surprise Me Spotlight Section -->
+      <section class="surprise-band" id="surprise">
+        <div class="container surprise-band-grid">
+          <div class="surprise-copy">
+            <h2 class="surprise-heading">Pick between two!</h2>
+            <p class="surprise-sub">
+              Hit spin and Rodeas will deal 2 random Roblox games that share the same genre and
+              mood — you pick which one wins.
+            </p>
+            <label class="checkbox-label" for="matchFiltersCheck">
+              <input type="checkbox" id="matchFiltersCheck" />
+              <span>Keep my active genre &amp; mood filters</span>
+            </label>
+            <div class="surprise-btn-row">
+              <button type="button" class="btn btn-lime btn-lg" id="bandSpinBtn">
+                Spin Random Pair
+              </button>
+            </div>
+          </div>
+
+          <div class="surprise-stage" id="surpriseStage">
+            <!-- Populated dynamically with 2 matching random Roblox games -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="saved">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand-logo footer-logo">Rodeas</a>
+          <p class="footer-note">
+            Independent Roblox community game discovery guide. All titles, icons, and artwork
+            belong to their respective creators on Roblox.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#discover">Discover</a>
+          <a href="#genres">Genres</a>
+          <a href="#moods">Moods</a>
+          <a href="#surprise">Surprise Me</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>Rodeas Community Catalog</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <button type="button" class="footer-credit-btn" id="openCreditsBtn">
+          Background Credits
+        </button>
+      </div>
+    </footer>
+
+    <!-- Game Detail & Surprise Reveal Modal -->
+    <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-panel" id="modalPanel">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+          &times;
+        </button>
+        <div id="modalBody">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Inline Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Pure Vanilla JS Logic (loads /data/games.json asynchronously) -->
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

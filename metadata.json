@@ -1,0 +1,6 @@
+{
+  "name": "Rodeas",
+  "description": "Playful Roblox community search engine and game recommender organized by genre, mood, and Surprise Me discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
